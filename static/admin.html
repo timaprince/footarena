@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>FootArena — администратор</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/admin.js" defer="defer"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__bar">
+      <a class="logo" href="/"><span class="logo__mark" aria-hidden="true">F</span><span class="logo__text">FootArena · админ</span></a>
+      <button class="btn btn--secondary" type="button" id="logout" hidden>Выйти</button>
+    </div>
+  </header>
+
+  <main class="container admin">
+
+    <form class="panel form login" id="login-form" hidden>
+      <h1 class="form__title">Вход для администратора</h1>
+      <div class="field">
+        <label class="field__label" for="password">Пароль</label>
+        <input class="field__control" id="password" type="password" autocomplete="current-password" required />
+      </div>
+      <p class="form__error" id="login-error" role="alert"></p>
+      <button class="btn btn--block" type="submit">Войти</button>
+    </form>
+
+    <div id="dashboard" hidden>
+      <div class="admin__bar">
+        <h1 class="admin__title">Брони</h1>
+        <span class="section__subtitle" id="count" style="margin:0"></span>
+      </div>
+
+      <div class="admin__tools">
+        <select class="field__control" id="f-field" aria-label="Поле"><option value="">Все поля</option></select>
+        <input class="field__control" id="f-date" type="date" aria-label="Дата" />
+        <select class="field__control" id="f-when" aria-label="Период">
+          <option value="upcoming">Предстоящие</option>
+          <option value="all">Все, включая прошедшие</option>
+        </select>
+        <button class="btn btn--secondary" type="button" id="f-reset">Сбросить</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr>
+            <th>№</th><th>Дата</th><th>Время</th><th>Поле</th><th>Клиент</th><th>Телефон</th><th>Игроков</th><th>Сумма</th><th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="admin__empty" id="empty" hidden>Броней нет.</p>
+      </div>
+
+      <h2 class="admin__sub">Сообщения из формы контактов</h2>
+      <div class="table-wrap">
+        <table class="table" style="min-width:640px">
+          <thead><tr><th>Когда</th><th>Имя</th><th>Телефон</th><th>Сообщение</th><th></th></tr></thead>
+          <tbody id="msg-rows"></tbody>
+        </table>
+        <p class="admin__empty" id="msg-empty" hidden>Сообщений нет.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

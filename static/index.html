@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FootArena — аренда футзала и газонных полей</title>
+  <meta name="description" content="Аренда футзальных залов и газонных полей. Малые и большие площадки, онлайн-заявка на бронирование." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer="defer"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- ===================== Шапка ===================== -->
+  <header class="site-header">
+    <div class="container header__bar">
+      <a class="logo" href="#home" aria-label="FootArena, на главную">
+        <span class="logo__mark" aria-hidden="true">F</span>
+        <span class="logo__text">FootArena</span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#home">Главная</a></li>
+          <li><a class="nav__link" href="#fields">Поля</a></li>
+          <li><a class="nav__link" href="#booking">Бронирование</a></li>
+          <li><a class="nav__link" href="#contacts">Контакты</a></li>
+        </ul>
+        <a class="btn btn--block nav__cta" href="#booking">Забронировать</a>
+      </nav>
+
+      <a class="btn header__cta" href="#booking">Забронировать</a>
+
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== Основное содержимое ===================== -->
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title">Аренда футзала и газонных полей</h1>
+          <p class="hero__text">Малые и большие площадки для тренировок и матчей. Выберите поле, дату и время — остальное мы подготовим.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#fields">Выбрать поле</a>
+            <a class="btn btn--secondary" href="#booking">Как забронировать</a>
+          </div>
+        </div>
+        <img class="hero__image" src="images/pitch-grass.svg" alt="Схема газонного футбольного поля" width="400" height="240" />
+      </div>
+    </section>
+
+    <!-- Каталог полей -->
+    <section class="section" id="fields" aria-labelledby="fields-title">
+      <div class="container">
+        <h2 class="section__title" id="fields-title">Наши площадки</h2>
+        <p class="section__subtitle">Выберите тип и размер — кнопка «Забронировать» подставит поле в заявку.</p>
+
+        <div class="chips" role="group" aria-label="Фильтр площадок">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button class="chip" type="button" data-filter="futsal" aria-pressed="false">Футзал</button>
+          <button class="chip" type="button" data-filter="grass" aria-pressed="false">Газон</button>
+        </div>
+
+        <div class="cards" id="cards">
+
+          <article class="card" data-id="futsal-small" data-type="futsal"
+                   data-description="Компактный зал с искусственным покрытием для игры 5×5. Подходит для тренировок и дружеских матчей. Есть раздевалка и душ.">
+            <div class="card__media">
+              <img src="images/pitch-futsal.svg" alt="Схема футзальной площадки" width="400" height="240" loading="lazy" />
+              <span class="card__tag">Футзал</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Футзал малый</h3>
+              <p class="card__meta">Размер 20×40 м · до 10 человек</p>
+              <p class="card__price">8 000 ₸ / час</p>
+              <div class="card__actions">
+                <button class="btn btn--secondary btn--block" type="button" data-action="details">Подробнее</button>
+                <button class="btn btn--block" type="button" data-action="book">Забронировать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-id="futsal-large" data-type="futsal"
+                   data-description="Большой зал для матчей и турниров. Размеры позволяют играть командами до 7 человек. Есть трибуна на 40 мест, раздевалки и душ.">
+            <div class="card__media">
+              <img src="images/pitch-futsal.svg" alt="Схема футзальной площадки" width="400" height="240" loading="lazy" />
+              <span class="card__tag">Футзал</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Футзал большой</h3>
+              <p class="card__meta">Размер 25×50 м · до 14 человек</p>
+              <p class="card__price">14 000 ₸ / час</p>
+              <div class="card__actions">
+                <button class="btn btn--secondary btn--block" type="button" data-action="details">Подробнее</button>
+                <button class="btn btn--block" type="button" data-action="book">Забронировать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-id="grass-small" data-type="grass"
+                   data-description="Газонное поле формата 7×7 с освещением для вечерней игры. Подходит для тренировок команд и детских секций.">
+            <div class="card__media">
+              <img src="images/pitch-grass.svg" alt="Схема газонного поля" width="400" height="240" loading="lazy" />
+              <span class="card__tag">Газон</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Газонное поле малое</h3>
+              <p class="card__meta">Размер 40×60 м · формат 7×7</p>
+              <p class="card__price">10 000 ₸ / час</p>
+              <div class="card__actions">
+                <button class="btn btn--secondary btn--block" type="button" data-action="details">Подробнее</button>
+                <button class="btn btn--block" type="button" data-action="book">Забронировать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-id="grass-large" data-type="grass"
+                   data-description="Полноразмерное газонное поле формата 11×11 с освещением, трибунами и раздевалками. Подходит для официальных матчей и турниров.">
+            <div class="card__media">
+              <img src="images/pitch-grass.svg" alt="Схема газонного поля" width="400" height="240" loading="lazy" />
+              <span class="card__tag">Газон</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Газонное поле большое</h3>
+              <p class="card__meta">Размер 60×100 м · формат 11×11</p>
+              <p class="card__price">18 000 ₸ / час</p>
+              <div class="card__actions">
+                <button class="btn btn--secondary btn--block" type="button" data-action="details">Подробнее</button>
+                <button class="btn btn--block" type="button" data-action="book">Забронировать</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Как забронировать -->
+    <section class="section section--surface" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section__title" id="how-title">Как забронировать</h2>
+        <ol class="steps">
+          <li class="step">
+            <h3 class="step__title">Выберите поле</h3>
+            <p class="step__text">Футзал или газон, малое или большое — как вам удобно.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Укажите дату и время</h3>
+            <p class="step__text">Заполните заявку на удобный слот в течение дня.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Приходите играть</h3>
+            <p class="step__text">Мы подтвердим бронь по телефону. Оплата на месте.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Бронирование -->
+    <section class="section" id="booking" aria-labelledby="booking-title">
+      <div class="container">
+        <h2 class="section__title" id="booking-title">Бронирование поля</h2>
+        <p class="section__subtitle">Выберите свободное время — занятые слоты недоступны. Мы перезвоним и подтвердим бронь.</p>
+
+        <div class="booking">
+          <form class="panel form" id="booking-form" novalidate="novalidate">
+            <div class="form__grid">
+
+              <div class="field">
+                <label class="field__label" for="booking-name">Ваше имя</label>
+                <input class="field__control" id="booking-name" name="name" type="text" autocomplete="name" placeholder="Иван Иванов" data-rule="name" aria-describedby="booking-name-error" />
+                <p class="field__error" id="booking-name-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-phone">Телефон</label>
+                <input class="field__control" id="booking-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" data-mask="phone" data-rule="phone" aria-describedby="booking-phone-error" />
+                <p class="field__error" id="booking-phone-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-field">Поле</label>
+                <select class="field__control" id="booking-field" name="field" data-rule="required" data-error="Выберите поле" aria-describedby="booking-field-error">
+                  <option value="">Выберите поле</option>
+                  <option value="futsal-small" data-price="8000">Футзал малый — 8 000 ₸/час</option>
+                  <option value="futsal-large" data-price="14000">Футзал большой — 14 000 ₸/час</option>
+                  <option value="grass-small" data-price="10000">Газонное поле малое — 10 000 ₸/час</option>
+                  <option value="grass-large" data-price="18000">Газонное поле большое — 18 000 ₸/час</option>
+                </select>
+                <p class="field__error" id="booking-field-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-date">Дата</label>
+                <input class="field__control" id="booking-date" name="date" type="date" data-rule="date" aria-describedby="booking-date-error" />
+                <p class="field__error" id="booking-date-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-time">Время начала</label>
+                <select class="field__control" id="booking-time" name="time" data-rule="required" data-error="Выберите время" aria-describedby="booking-time-error">
+                  <option value="">Выберите время</option>
+                </select>
+                <p class="field__hint" id="booking-hint">Работаем до 00:00. Последняя бронь — на 21:00.</p>
+                <p class="field__error" id="booking-time-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-duration">Длительность</label>
+                <select class="field__control" id="booking-duration" name="duration">
+                  <option value="1" data-label="1 час">1 час</option>
+                  <option value="1.5" data-label="1,5 часа">1,5 часа</option>
+                  <option value="2" data-label="2 часа">2 часа</option>
+                  <option value="3" data-label="3 часа">3 часа</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="booking-players">Количество игроков</label>
+                <input class="field__control" id="booking-players" name="players" type="number" min="1" max="30" inputmode="numeric" placeholder="10" data-rule="players" aria-describedby="booking-players-error" />
+                <p class="field__error" id="booking-players-error" role="alert"></p>
+              </div>
+
+            </div>
+            <p class="form__error" id="booking-server-error" role="alert"></p>
+            <button class="btn" type="submit">Отправить заявку</button>
+          </form>
+
+          <aside class="panel summary" aria-label="Ваш заказ" aria-live="polite">
+            <h3 class="summary__title">Ваш заказ</h3>
+            <dl class="summary__list">
+              <div class="summary__row"><dt>Поле</dt><dd id="summary-field">—</dd></div>
+              <div class="summary__row"><dt>Дата</dt><dd id="summary-date">—</dd></div>
+              <div class="summary__row"><dt>Время</dt><dd id="summary-time">—</dd></div>
+              <div class="summary__row"><dt>Длительность</dt><dd id="summary-duration">1 час</dd></div>
+              <div class="summary__row summary__row--total"><dt>Итого</dt><dd id="summary-total">0 ₸</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Занятое время -->
+    <section class="section section--surface" id="busy" aria-labelledby="busy-title">
+      <div class="container">
+        <h2 class="section__title" id="busy-title">Занятое время</h2>
+        <p class="section__subtitle">Эти слоты уже забронированы — выбрать их нельзя, пока бронь не освободится.</p>
+        <div class="chips" id="busy-tabs" role="group" aria-label="Поле"></div>
+        <div class="busy" id="busy-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section section--surface" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <h2 class="section__title" id="contacts-title">Контакты</h2>
+        <p class="section__subtitle">Есть вопрос по турниру или абонементу? Напишите нам.</p>
+
+        <div class="contacts">
+          <div class="panel">
+            <dl class="contacts__list">
+              <div class="contacts__item"><dt>Адрес</dt><dd>ул. Спортивная, 12</dd></div>
+              <div class="contacts__item"><dt>Телефон</dt><dd>+7 (700) 000-00-00</dd></div>
+              <div class="contacts__item"><dt>Почта</dt><dd>info@footarena.kz</dd></div>
+              <div class="contacts__item"><dt>Пн–Пт</dt><dd>08:00 – 00:00</dd></div>
+              <div class="contacts__item"><dt>Сб–Вс</dt><dd>09:00 – 00:00</dd></div>
+            </dl>
+          </div>
+
+          <form class="panel form" id="contact-form" novalidate="novalidate">
+            <h3 class="form__title">Напишите нам</h3>
+
+            <div class="field">
+              <label class="field__label" for="contact-name">Ваше имя</label>
+              <input class="field__control" id="contact-name" name="name" type="text" autocomplete="name" placeholder="Иван Иванов" data-rule="name" aria-describedby="contact-name-error" />
+              <p class="field__error" id="contact-name-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-phone">Телефон</label>
+              <input class="field__control" id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" data-mask="phone" data-rule="phone" aria-describedby="contact-phone-error" />
+              <p class="field__error" id="contact-phone-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-message">Сообщение</label>
+              <textarea class="field__control" id="contact-message" name="message" rows="4" placeholder="Напишите сообщение" data-rule="message" aria-describedby="contact-message-error"></textarea>
+              <p class="field__error" id="contact-message-error" role="alert"></p>
+            </div>
+
+            <p class="form__error" id="contact-server-error" role="alert"></p>
+            <button class="btn" type="submit">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== Подвал ===================== -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__about">
+        <a class="logo logo--light" href="#home" aria-label="FootArena, наверх">
+          <span class="logo__mark" aria-hidden="true">F</span>
+          <span class="logo__text">FootArena</span>
+        </a>
+        <p class="footer__text">Аренда футзальных залов и газонных полей. Малые и большие площадки для вашей команды.</p>
+      </div>
+      <div>
+        <h2 class="footer__title">Контакты</h2>
+        <p class="footer__text">ул. Спортивная, 12</p>
+        <p class="footer__text">+7 (700) 000-00-00</p>
+        <p class="footer__text">info@footarena.kz</p>
+      </div>
+      <div>
+        <h2 class="footer__title">Режим работы</h2>
+        <p class="footer__text">Пн–Пт: 08:00 – 00:00</p>
+        <p class="footer__text">Сб–Вс: 09:00 – 00:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== Модальные окна ===================== -->
+
+  <!-- Подробнее о поле -->
+  <dialog class="modal" id="modal-details" aria-labelledby="details-title">
+    <div class="modal__inner">
+      <button class="modal__close" type="button" data-close="true" aria-label="Закрыть окно">×</button>
+      <h2 class="modal__title" id="details-title"></h2>
+      <p class="modal__meta" id="details-meta"></p>
+      <p class="modal__text" id="details-description"></p>
+      <p class="modal__price" id="details-price"></p>
+      <div class="modal__actions">
+        <button class="btn" type="button" id="details-book">Забронировать</button>
+        <button class="btn btn--secondary" type="button" data-close="true">Закрыть</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Заявка отправлена -->
+  <dialog class="modal" id="modal-success" aria-labelledby="success-title">
+    <div class="modal__inner modal__inner--center">
+      <div class="modal__check" aria-hidden="true">OK</div>
+      <h2 class="modal__title" id="success-title">Заявка отправлена</h2>
+      <p class="modal__text" id="success-text"></p>
+      <dl class="summary__list modal__summary" id="success-summary"></dl>
+      <button class="btn btn--block" type="button" data-close="true">Закрыть</button>
+    </div>
+  </dialog>
+
+</body>
+</html>
