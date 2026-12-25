@@ -83,13 +83,16 @@ def init_db() -> None:
     config.DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with connection() as conn:
         conn.executescript(SCHEMA)
-        empty = conn.execute("SELECT COUNT(*) FROM fields").fetchone()[0] == 0
-        if empty and config.SEED_DEMO:
-            _seed(conn)
+        first_run = conn.execute("SELECT COUNT(*) FROM fields").fetchone()[0] == 0
+        # Поля — справочник: при каждом запуске добавляем недостающие,
+        # поэтому даже старая пустая база сама «лечится».
+        conn.executemany("INSERT OR IGNORE INTO fields VALUES (?, ?, ?, ?, ?, ?)", FIELDS_SEED)
+        # Тестовые брони и сообщение — только при первом запуске и если SEED_DEMO=true
+        if first_run and config.SEED_DEMO:
+            _seed_demo(conn)
 
 
-def _seed(conn) -> None:
-    conn.executemany("INSERT INTO fields VALUES (?, ?, ?, ?, ?, ?)", FIELDS_SEED)
+def _seed_demo(conn) -> None:
     today = datetime.strptime(logic.now_local()["date"], "%Y-%m-%d")
     prices = {f[0]: f[4] for f in FIELDS_SEED}
     for days, field, name, phone, start, hours, players in BOOKINGS_SEED:
